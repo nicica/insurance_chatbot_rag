@@ -22,25 +22,25 @@ Follow the official installation instructions for your operating system:
 https://ollama.com/download
 
 After installation, pull the required model:
-
+```bash
 ollama pull llama3.1
-
+```
 Make sure the Ollama server is running:
-
+```bash
 ollama serve
-
+```
 ---
 
 ### 2. Install Python Requirements
-
+```bash
 pip install -r requirements.txt
-
+```
 ---
 
 ### 3. Run the Application
-
+```bash
 streamlit run app.py
-
+```
 The chatbot UI will open in your browser.
 
 ---
@@ -56,10 +56,10 @@ Question:
 Where is the central customer service of the Insurer located?
 
 Answer:  
-The central customer service of the Insurer is located at 1123 Budapest, Alkotás u. 50.
+The central customer service of the Insurer is located in Budapest, Alkotás u. 50 [4].
 
 Source:  
-user_terms_conditions_filtered.pdf, Section 1
+[4] user_terms_conditions_filtered.pdf, Section 1.  A SZEMÉLYES ADATOK ADATKEZELŐJE
 
 ---
 
@@ -69,10 +69,10 @@ Question:
 Do you record the Insurer's telephone customer service conversations, and for how long?
 
 Answer:  
-Yes, the insurer records telephone customer service conversations, which are retained for 5 years.
-
+Yes, the insurer records telephone customer service conversations, which are retained for 5 years [1].
+ 
 Source:  
-user_terms_conditions_filtered.pdf, Section 3.1.6
+[1] mtpl_regulations.pdf, Section 5. Telefonon történő panaszkezelés esetén a biztosító és az
 
 ---
 
@@ -220,5 +220,8 @@ These checks are implemented to guard against hallucinations.
 - Chunking is heuristic-based; long sections may result in large chunks, while
   formatting artifacts can sometimes create unintended splits.
 - Due to limited resources, the retriever is optimized for precision over recall.
+- Moreover, if the explicit answer can be found only in a large chunk (~4000 characters), the system could regard that the answer cant be found in the provided documents due to hallucination guardrails
+
 
 ---
+
